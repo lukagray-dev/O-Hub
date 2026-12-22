@@ -1,0 +1,54 @@
+name: Validate Marketplace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate .agents/plugins/marketplace.json
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = ".agents/plugins/marketplace.json";
+            const data = JSON.parse(fs.readFileSync(path, "utf8"));
+            if (typeof data.name !== "string" || !data.name.trim()) {
+              throw new Error("marketplace.json must have a non-empty string \"name\"");
+            }
+            if (!Array.isArray(data.plugins)) {
+              throw new Error("marketplace.json must have a \"plugins\" array");
+            }
+            if (data.plugins.length > 512) {
+              throw new Error("marketplace.json exceeds 512 plugin entries");
+            }
+            const seen = new Set();
+            for (const [i, plugin] of data.plugins.entries()) {
+              if (!plugin || typeof plugin.name !== "string" || !plugin.name.trim()) {
+                throw new Error(`plugins[${i}] is missing a valid "name"`);
+              }
+              if (seen.has(plugin.name)) {
+                throw new Error(`Duplicate plugin name: ${plugin.name}`);
+              }
+              seen.add(plugin.name);
+              const src = plugin.source;
+              if (!src || typeof src !== "object") {
+                throw new Error(`plugins[${i}] (${plugin.name}) must have a valid "source" object`);
+              }
+              if (src.source === "url" || src.source === "git-subdir") {
+                const u = new URL(src.url);
+                if (u.protocol !== "https:" || u.username || u.password || u.search || u.hash) {
+                  throw new Error(`plugins[${i}] (${plugin.name}) must use a clean https:// Git URL`);
+                }
+                if (src.source === "git-subdir" && (typeof src.path !== "string" || !src.path.trim() || src.path.includes(".."))) {
+                  throw new Error(`plugins[${i}] (${plugin.name}) has an invalid git-subdir "path"`);
+                }
+              } else if (typeof src.package !== "string" || !src.package.trim()) {
+                throw new Error(`plugins[${i}] (${plugin.name}) must declare source "url", "git-subdir", or "package"`);
+              }
+            }
+            console.log(`OK: ${data.plugins.length} plugin entries valid.`);
+          '
