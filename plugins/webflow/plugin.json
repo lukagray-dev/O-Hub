@@ -1,0 +1,9 @@
+{
+  "name": "webflow",
+  "description": "Official Webflow remote MCP server for sites, CMS collections, pages, and publishing.",
+  "homepage": "https://developers.webflow.com/",
+  "interface": {
+    "displayName": "Webflow"
+  },
+  "mcpServers": ".mcp.json"
+}

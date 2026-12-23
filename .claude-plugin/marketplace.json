@@ -197,6 +197,11 @@
       "source": "./plugins/vercel"
     },
     {
+      "name": "webflow",
+      "description": "Official Webflow remote MCP server for sites, CMS collections, pages, and publishing.",
+      "source": "./plugins/webflow"
+    },
+    {
       "name": "zapier",
       "description": "Official Zapier remote MCP server connecting agents to thousands of SaaS apps and actions.",
       "source": "./plugins/zapier"
