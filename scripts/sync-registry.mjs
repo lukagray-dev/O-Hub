@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 import { applyStrikePolicy, isWipeoutDrop } from "./lib/filters.mjs";
-import { MAX_MARKETPLACE_ENTRIES, writeMarketplaceCatalogs } from "./lib/marketplace-output.mjs";
+import { MAX_MARKETPLACE_ENTRIES, toPluginSlug, writeMarketplaceCatalogs } from "./lib/marketplace-output.mjs";
 import { evaluateServerRecord } from "./lib/probes.mjs";
 import { writeStaticRegistry } from "./lib/registry-output.mjs";
 
@@ -246,7 +246,33 @@ async function main() {
 
   const meta = writeStaticRegistry({
     outDir: args.out,
-    records: keptItems.map((item) => item.record),
+    records: [
+      ...keptItems.map((item) => item.record),
+      ...skillsEntries.map((skill) => ({
+        server: {
+          name: `o-hub/${toPluginSlug(skill.name)}`,
+          title: skill.displayName || skill.name,
+          description: skill.description ?? "",
+          websiteUrl: skill.url,
+          repository: { url: skill.url },
+          remotes: [],
+          packages: [],
+          setup: "Skills / plugin repository",
+          external_git: skill.url,
+        },
+        _meta: {
+          [OFFICIAL_META_KEY]: {
+            status: "active",
+            publishedAt: nowIso,
+          },
+          [OHUB_META_KEY]: {
+            status: "skills",
+            reason: "skills_repo",
+            checkedAt: nowIso,
+          },
+        },
+      })),
+    ],
     stats,
     healthCache: nextCache,
     generatedAt: nowIso,
@@ -266,7 +292,7 @@ async function main() {
   fs.writeFileSync(args.cache, JSON.stringify(nextCache), "utf8");
 
   console.log(
-    `Done: kept ${meta.total_servers}/${candidates.length} MCP server(s) across ${meta.page_count} page(s).` +
+    `Done: kept ${keptItems.length}/${candidates.length} MCP server(s) + ${skillsEntries.length} skill repo(s) across ${meta.page_count} page(s).` +
       (marketplaceSummary
         ? ` Marketplace: ${marketplaceSummary.mcpCount} MCP + ${marketplaceSummary.skillsCount} skill repos (${marketplaceSummary.total} total).`
         : ""),
