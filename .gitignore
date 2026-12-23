@@ -3,3 +3,6 @@ Thumbs.db
 *.tmp
 .vscode/
 .idea/
+dist/
+state/
+.tmp-*/

@@ -1,0 +1,66 @@
+name: Sync & Deploy Filtered MCP Registry
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "curation/**"
+      - "scripts/**"
+      - ".github/workflows/sync-registry.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-registry-sync
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Restore previous health cache
+        uses: actions/cache/restore@v4
+        with:
+          path: state/health-cache.json
+          key: ohub-health-cache-${{ github.run_id }}
+          restore-keys: |
+            ohub-health-cache-
+
+      - name: Fallback health cache from live GitHub Pages
+        run: |
+          if [ ! -f state/health-cache.json ]; then
+            mkdir -p state
+            curl -fsSL "https://lukagray-dev.github.io/O-Hub/v0.1/health-cache.json" -o state/health-cache.json || echo "No prior live cache found."
+          fi
+
+      - name: Sync and probe MCP registry
+        run: node scripts/sync-registry.mjs --out dist --cache state/health-cache.json
+
+      - name: Save updated health cache
+        uses: actions/cache/save@v4
+        with:
+          path: state/health-cache.json
+          key: ohub-health-cache-${{ github.run_id }}
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
