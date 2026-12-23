@@ -1,54 +1,20 @@
 # Contributing to O-Hub
 
-O-Hub is a **catalog-only** repository. Connectors and skills live in their own repositories and are surfaced through two paths:
+O-Hub is a **curated, catalog-only** repository (`<= 512` total entries). Edit the files under [`curation/`](curation/) rather than editing generated files under `plugins/`, `.agents/plugins/marketplace.json`, or `.claude-plugin/marketplace.json` directly:
 
-1. **First-party connectors & curated plugins/skills** → [`.agents/plugins/marketplace.json`](.agents/plugins/marketplace.json)
-2. **Filtered MCP Registry v0.1 overrides** → [`curation/`](curation/) (`allowlist.json`, `denylist.json`, `first-party.json`)
+- **`curation/first-party.json`** — First-party `<service>-mcp-bridge` `RegistryRecord` entries.
+- **`curation/curated.json`** — Popular official vendor remote MCPs and verified community npm/PyPI MCP servers (set optional `"skipProbe": true` on an entry only if a legitimate WAF blocks automated CI probes).
+- **`curation/skills.json`** — Popular Agent Skills and plugin GitHub repositories.
 
-## Submitting a Plugin or Skill
+The `sync-registry.yml` workflow health-checks every entry and regenerates:
+1. `.agents/plugins/marketplace.json` (Codex + Operon Git marketplace)
+2. `.claude-plugin/marketplace.json` (Claude Code)
+3. `plugins/<slug>/` portable manifests (`plugin.json`, `.claude-plugin/plugin.json`, `.mcp.json`)
+4. GitHub Pages `v0.1/` static Registry index (Operon desktop & mobile + Registry v0.1 clients)
 
-1. Fork this repository and add an entry to the `plugins` array in `.agents/plugins/marketplace.json`.
-2. Use one of the supported `source` formats:
+## Entry Requirements
 
-### External Git repository (connector or skills-only plugin)
-
-```json
-{
-  "name": "whatsapp-mcp-bridge",
-  "description": "Unofficial integration; not affiliated with or endorsed by Meta. Local WhatsApp bridge for AI agents.",
-  "interface": {
-    "displayName": "WhatsApp Bridge for AI Agents by Luka Gray"
-  },
-  "source": {
-    "source": "url",
-    "url": "https://github.com/lukagray-dev/whatsapp-mcp-bridge"
-  }
-}
-```
-
-### Subdirectory inside an existing Git repository
-
-```json
-{
-  "name": "example-skill",
-  "description": "Short description of what this skill helps agents do.",
-  "source": {
-    "source": "git-subdir",
-    "url": "https://github.com/owner/repo",
-    "path": "skills/example-skill"
-  }
-}
-```
-
-## Curating the Filtered Registry
-
-- **`curation/allowlist.json`**: Servers that should be kept even if automated probes cannot verify them (e.g. endpoints behind custom headers or temporary WAFs).
-- **`curation/denylist.json`**: Servers to exclude immediately with a short `reason`.
-- **`curation/first-party.json`**: First-party `<service>-mcp-bridge` `RegistryRecord` entries merged directly into the GitHub Pages v0.1 dataset.
-
-## Plugin Requirements
-
-- Target repositories (or `git-subdir` paths) should contain a `plugin.json` (or `.codex-plugin/plugin.json` / `.claude-plugin/plugin.json`) with optional `mcp.json` / `.mcp.json` and/or `skills/<name>/SKILL.md`.
-- All Git URLs must use `https://` without embedded credentials, queries, or fragments.
+- Remote MCP URLs must use `https://` without embedded credentials, fragments, or template placeholders (unless `"skipProbe": true` is explicitly approved).
+- Git repositories in `curation/skills.json` must use clean `https://` URLs and contain a `plugin.json` (`.codex-plugin/` / `.claude-plugin/`) or a `skills/` directory.
 - Include an unofficial/affiliation disclaimer for integrations wrapping third-party services, and do not use official vendor logos without permission.
-- Pull requests are automatically checked by `.github/workflows/validate.yml` (`scripts/validate-marketplace.mjs --check-curation --check-remote` and `node --test tests/*.test.mjs`).
+- Pull requests are validated by `.github/workflows/validate.yml` (`node scripts/validate-marketplace.mjs --check-curation` and `node --test tests/*.test.mjs`).

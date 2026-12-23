@@ -1,4 +1,4 @@
-name: Sync & Deploy Filtered MCP Registry
+name: Sync & Deploy Curated O-Hub Catalog
 
 on:
   schedule:
@@ -12,7 +12,7 @@ on:
       - ".github/workflows/sync-registry.yml"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -47,8 +47,20 @@ jobs:
             curl -fsSL "https://lukagray-dev.github.io/O-Hub/v0.1/health-cache.json" -o state/health-cache.json || echo "No prior live cache found."
           fi
 
-      - name: Sync and probe MCP registry
-        run: node scripts/sync-registry.mjs --out dist --cache state/health-cache.json
+      - name: Health-check curated catalog and generate outputs
+        run: node scripts/sync-registry.mjs --out dist --repo-root . --cache state/health-cache.json
+
+      - name: Commit updated marketplace catalogs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .agents/plugins/marketplace.json .claude-plugin/marketplace.json plugins
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh curated marketplace catalogs [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "Marketplace catalogs unchanged."
+          fi
 
       - name: Save updated health cache
         uses: actions/cache/save@v4

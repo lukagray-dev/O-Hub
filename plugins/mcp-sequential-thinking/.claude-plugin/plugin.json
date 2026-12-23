@@ -1,0 +1,7 @@
+{
+  "name": "mcp-sequential-thinking",
+  "description": "Official MCP reference server for structured, dynamic multi-step problem solving.",
+  "homepage": "https://github.com/modelcontextprotocol/servers",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "asana",
+  "description": "Official Asana remote MCP server for tasks, projects, goals, and workspace search.",
+  "homepage": "https://developers.asana.com/",
+  "mcpServers": "./.mcp.json"
+}

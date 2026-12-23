@@ -1,0 +1,10 @@
+{
+  "name": "prisma",
+  "description": "Official Prisma MCP server for Prisma Postgres databases, schema migrations, and studio workflows.",
+  "homepage": "https://www.prisma.io/docs/postgres/integrations/mcp-server",
+  "repository": "https://github.com/prisma/prisma",
+  "interface": {
+    "displayName": "Prisma"
+  },
+  "mcpServers": ".mcp.json"
+}

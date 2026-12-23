@@ -1,0 +1,7 @@
+{
+  "name": "github",
+  "description": "Official GitHub remote MCP server for repositories, issues, pull requests, actions, and code search.",
+  "homepage": "https://github.com/github/github-mcp-server",
+  "repository": "https://github.com/github/github-mcp-server",
+  "mcpServers": "./.mcp.json"
+}

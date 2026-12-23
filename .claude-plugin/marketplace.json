@@ -1,0 +1,329 @@
+{
+  "name": "o-hub",
+  "owner": {
+    "name": "Luka Gray",
+    "url": "https://github.com/lukagray-dev"
+  },
+  "description": "Curated, health-checked catalog of first-party and popular official/community MCP servers and Agent Skills.",
+  "plugins": [
+    {
+      "name": "huggingface",
+      "description": "Official Hugging Face MCP server for searching models, datasets, Spaces, and papers.",
+      "source": "./plugins/huggingface"
+    },
+    {
+      "name": "cloudflare-docs",
+      "description": "Official Cloudflare documentation search MCP server (Workers, Pages, R2, D1, Zero Trust).",
+      "source": "./plugins/cloudflare-docs"
+    },
+    {
+      "name": "deepwiki",
+      "description": "Ask questions and browse AI-generated documentation and structure for public GitHub repositories.",
+      "source": "./plugins/deepwiki"
+    },
+    {
+      "name": "firecrawl",
+      "description": "Official Firecrawl MCP server for scraping, crawling, and extracting structured web data.",
+      "source": "./plugins/firecrawl"
+    },
+    {
+      "name": "context7",
+      "description": "Up-to-date, version-specific documentation and code examples for libraries and frameworks.",
+      "source": "./plugins/context7"
+    },
+    {
+      "name": "semgrep",
+      "description": "Official Semgrep remote MCP server for security scanning, findings, and rule lookups.",
+      "source": "./plugins/semgrep"
+    },
+    {
+      "name": "linear",
+      "description": "Official Linear remote MCP server for issues, projects, cycles, teams, and comments.",
+      "source": "./plugins/linear"
+    },
+    {
+      "name": "airtable",
+      "description": "Official Airtable remote MCP server for bases, tables, schemas, and record workflows.",
+      "source": "./plugins/airtable"
+    },
+    {
+      "name": "amplitude",
+      "description": "Official Amplitude remote MCP server for product analytics, charts, cohorts, and events.",
+      "source": "./plugins/amplitude"
+    },
+    {
+      "name": "apify",
+      "description": "Official Apify remote MCP server for running Actors and extracting web data at scale.",
+      "source": "./plugins/apify"
+    },
+    {
+      "name": "asana",
+      "description": "Official Asana remote MCP server for tasks, projects, goals, and workspace search.",
+      "source": "./plugins/asana"
+    },
+    {
+      "name": "atlassian",
+      "description": "Official Atlassian remote MCP server for Jira issues, Confluence pages, and projects.",
+      "source": "./plugins/atlassian"
+    },
+    {
+      "name": "box",
+      "description": "Official Box remote MCP server for searching, reading, and managing cloud files and folders.",
+      "source": "./plugins/box"
+    },
+    {
+      "name": "canva",
+      "description": "Official Canva remote MCP server for creating, searching, reviewing, and exporting designs.",
+      "source": "./plugins/canva"
+    },
+    {
+      "name": "cloudflare",
+      "description": "Official Cloudflare API remote MCP server for managing Workers, storage, DNS, and accounts.",
+      "source": "./plugins/cloudflare"
+    },
+    {
+      "name": "cloudflare-observability",
+      "description": "Official Cloudflare observability MCP server for Workers logs, metrics, and diagnostics.",
+      "source": "./plugins/cloudflare-observability"
+    },
+    {
+      "name": "cloudinary",
+      "description": "Official Cloudinary remote MCP server for uploading, searching, and transforming media assets.",
+      "source": "./plugins/cloudinary"
+    },
+    {
+      "name": "datadog",
+      "description": "Official Datadog remote MCP server for logs, metrics, monitors, and incident investigation.",
+      "source": "./plugins/datadog"
+    },
+    {
+      "name": "figma",
+      "description": "Official Figma remote MCP server for reading designs, layout context, variables, and assets.",
+      "source": "./plugins/figma"
+    },
+    {
+      "name": "github",
+      "description": "Official GitHub remote MCP server for repositories, issues, pull requests, actions, and code search.",
+      "source": "./plugins/github"
+    },
+    {
+      "name": "gitlab",
+      "description": "Official GitLab remote MCP server for projects, merge requests, issues, and CI/CD pipelines.",
+      "source": "./plugins/gitlab"
+    },
+    {
+      "name": "hubspot",
+      "description": "Official HubSpot remote MCP server for CRM contacts, companies, deals, and tickets.",
+      "source": "./plugins/hubspot"
+    },
+    {
+      "name": "intercom",
+      "description": "Official Intercom remote MCP server for conversations, contacts, and support insights.",
+      "source": "./plugins/intercom"
+    },
+    {
+      "name": "miro",
+      "description": "Official Miro remote MCP server for reading and updating boards, frames, and diagrams.",
+      "source": "./plugins/miro"
+    },
+    {
+      "name": "monday",
+      "description": "Official monday.com remote MCP server for boards, items, columns, and workflows.",
+      "source": "./plugins/monday"
+    },
+    {
+      "name": "neon",
+      "description": "Official Neon remote MCP server for serverless Postgres projects, branches, and SQL queries.",
+      "source": "./plugins/neon"
+    },
+    {
+      "name": "netlify",
+      "description": "Official Netlify remote MCP server for creating, deploying, and managing sites and functions.",
+      "source": "./plugins/netlify"
+    },
+    {
+      "name": "notion",
+      "description": "Official Notion remote MCP server for searching, reading, creating, and updating pages and databases.",
+      "source": "./plugins/notion"
+    },
+    {
+      "name": "paypal",
+      "description": "Official PayPal remote MCP server for invoices, orders, disputes, and payment operations.",
+      "source": "./plugins/paypal"
+    },
+    {
+      "name": "planetscale",
+      "description": "Official PlanetScale remote MCP server for databases, branches, schemas, and insights.",
+      "source": "./plugins/planetscale"
+    },
+    {
+      "name": "posthog",
+      "description": "Official PostHog remote MCP server for analytics, feature flags, errors, and experiments.",
+      "source": "./plugins/posthog"
+    },
+    {
+      "name": "postman",
+      "description": "Official Postman remote MCP server for workspaces, collections, API specs, and tests.",
+      "source": "./plugins/postman"
+    },
+    {
+      "name": "render",
+      "description": "Official Render remote MCP server for services, deploys, logs, and databases.",
+      "source": "./plugins/render"
+    },
+    {
+      "name": "slack",
+      "description": "Official Slack remote MCP server for searching messages, channels, threads, and canvases.",
+      "source": "./plugins/slack"
+    },
+    {
+      "name": "square",
+      "description": "Official Square remote MCP server for catalog, orders, customers, and payment APIs.",
+      "source": "./plugins/square"
+    },
+    {
+      "name": "stripe",
+      "description": "Official Stripe remote MCP server for customers, payments, invoices, subscriptions, and docs.",
+      "source": "./plugins/stripe"
+    },
+    {
+      "name": "supabase",
+      "description": "Official Supabase MCP server for projects, Postgres queries, migrations, Edge Functions, and logs.",
+      "source": "./plugins/supabase"
+    },
+    {
+      "name": "vercel",
+      "description": "Official Vercel remote MCP server for deployments, projects, logs, and documentation.",
+      "source": "./plugins/vercel"
+    },
+    {
+      "name": "zapier",
+      "description": "Official Zapier remote MCP server connecting agents to thousands of SaaS apps and actions.",
+      "source": "./plugins/zapier"
+    },
+    {
+      "name": "prisma",
+      "description": "Official Prisma MCP server for Prisma Postgres databases, schema migrations, and studio workflows.",
+      "source": "./plugins/prisma"
+    },
+    {
+      "name": "sentry",
+      "description": "Official Sentry remote MCP server for inspecting issues, stack traces, and releases.",
+      "source": "./plugins/sentry"
+    },
+    {
+      "name": "exa",
+      "description": "Neural web search and content retrieval MCP server for agents and coding workflows.",
+      "source": "./plugins/exa"
+    },
+    {
+      "name": "chrome-devtools",
+      "description": "Official Chrome DevTools MCP server for debugging, performance traces, network inspection, and browser control.",
+      "source": "./plugins/chrome-devtools"
+    },
+    {
+      "name": "playwright",
+      "description": "Official Microsoft Playwright MCP server for browser automation using structured accessibility snapshots.",
+      "source": "./plugins/playwright"
+    },
+    {
+      "name": "mongodb",
+      "description": "Official MongoDB local MCP server for inspecting collections, running aggregations, and Atlas management.",
+      "source": "./plugins/mongodb"
+    },
+    {
+      "name": "shadcn",
+      "description": "Official shadcn/ui CLI MCP server for browsing, searching, and installing UI registry components.",
+      "source": "./plugins/shadcn"
+    },
+    {
+      "name": "tavily",
+      "description": "Web search, extraction, and research MCP server built for AI agents.",
+      "source": "./plugins/tavily"
+    },
+    {
+      "name": "figma-developer-mcp",
+      "description": "Popular community local MCP server for giving coding agents simplified Figma layout context.",
+      "source": "./plugins/figma-developer-mcp"
+    },
+    {
+      "name": "mcp-filesystem",
+      "description": "Official MCP reference server for scoped local file reading, searching, and editing.",
+      "source": "./plugins/mcp-filesystem"
+    },
+    {
+      "name": "mcp-memory",
+      "description": "Official MCP reference server providing a local knowledge graph memory store.",
+      "source": "./plugins/mcp-memory"
+    },
+    {
+      "name": "mcp-sequential-thinking",
+      "description": "Official MCP reference server for structured, dynamic multi-step problem solving.",
+      "source": "./plugins/mcp-sequential-thinking"
+    },
+    {
+      "name": "superpowers",
+      "description": "Popular agentic coding workflow skills (brainstorming, planning, TDD, debugging, code review).",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/obra/superpowers"
+      }
+    },
+    {
+      "name": "anthropic-skills",
+      "description": "Official Anthropic Agent Skills collection for documents (PDF, DOCX, XLSX, PPTX), design, and dev workflows.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/anthropics/skills"
+      }
+    },
+    {
+      "name": "anthropic-knowledge-work-plugins",
+      "description": "Official Anthropic plugins and skills for productivity, product management, sales, and support.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/anthropics/knowledge-work-plugins"
+      }
+    },
+    {
+      "name": "openai-plugins",
+      "description": "Official OpenAI plugin and skill examples for Codex and MCP-compatible agents.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/openai/plugins"
+      }
+    },
+    {
+      "name": "vercel-agent-skills",
+      "description": "Official Vercel Agent Skills for React, Next.js, web design guidelines, and deployment workflows.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/vercel-labs/agent-skills"
+      }
+    },
+    {
+      "name": "cloudflare-skills",
+      "description": "Official Cloudflare skills and plugins for Workers, Pages, Durable Objects, and platform workflows.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/cloudflare/skills"
+      }
+    },
+    {
+      "name": "supabase-agent-skills",
+      "description": "Official Supabase skills for Postgres best practices, schema design, RLS, and migrations.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/supabase/agent-skills"
+      }
+    },
+    {
+      "name": "remotion-skills",
+      "description": "Official Remotion skills for building programmatic videos in React.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/remotion-dev/skills"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "neon",
+  "description": "Official Neon remote MCP server for serverless Postgres projects, branches, and SQL queries.",
+  "homepage": "https://neon.tech/docs/ai/neon-mcp-server",
+  "mcpServers": "./.mcp.json"
+}

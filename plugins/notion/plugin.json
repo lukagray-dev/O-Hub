@@ -1,0 +1,9 @@
+{
+  "name": "notion",
+  "description": "Official Notion remote MCP server for searching, reading, creating, and updating pages and databases.",
+  "homepage": "https://developers.notion.com/docs/mcp",
+  "interface": {
+    "displayName": "Notion"
+  },
+  "mcpServers": ".mcp.json"
+}

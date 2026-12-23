@@ -1,0 +1,7 @@
+{
+  "name": "mcp-memory",
+  "description": "Official MCP reference server providing a local knowledge graph memory store.",
+  "homepage": "https://github.com/modelcontextprotocol/servers",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "mcpServers": "./.mcp.json"
+}

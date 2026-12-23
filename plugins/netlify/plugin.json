@@ -1,0 +1,9 @@
+{
+  "name": "netlify",
+  "description": "Official Netlify remote MCP server for creating, deploying, and managing sites and functions.",
+  "homepage": "https://docs.netlify.com/",
+  "interface": {
+    "displayName": "Netlify"
+  },
+  "mcpServers": ".mcp.json"
+}

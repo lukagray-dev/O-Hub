@@ -1,0 +1,10 @@
+{
+  "name": "figma-developer-mcp",
+  "description": "Popular community local MCP server for giving coding agents simplified Figma layout context.",
+  "homepage": "https://github.com/GLips/Figma-Context-MCP",
+  "repository": "https://github.com/GLips/Figma-Context-MCP",
+  "interface": {
+    "displayName": "Figma Context (Community)"
+  },
+  "mcpServers": ".mcp.json"
+}

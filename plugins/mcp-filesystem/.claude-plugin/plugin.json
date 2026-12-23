@@ -1,0 +1,7 @@
+{
+  "name": "mcp-filesystem",
+  "description": "Official MCP reference server for scoped local file reading, searching, and editing.",
+  "homepage": "https://github.com/modelcontextprotocol/servers",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "mcpServers": "./.mcp.json"
+}

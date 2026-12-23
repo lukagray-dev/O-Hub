@@ -1,0 +1,10 @@
+{
+  "name": "cloudflare",
+  "description": "Official Cloudflare API remote MCP server for managing Workers, storage, DNS, and accounts.",
+  "homepage": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "repository": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "interface": {
+    "displayName": "Cloudflare"
+  },
+  "mcpServers": ".mcp.json"
+}

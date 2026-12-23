@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mcp-filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.5.0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "intercom",
+  "description": "Official Intercom remote MCP server for conversations, contacts, and support insights.",
+  "homepage": "https://developers.intercom.com/",
+  "interface": {
+    "displayName": "Intercom"
+  },
+  "mcpServers": ".mcp.json"
+}

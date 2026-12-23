@@ -1,26 +1,29 @@
 # O-Hub
 
-O-Hub is a lightweight, Git-backed marketplace catalog and health-checked MCP Registry mirror for [Operon](https://github.com/lukagray-dev/Operon) and other MCP-compatible AI agents.
+O-Hub is a **curated, health-checked marketplace catalog** (`<= 512` entries) for [Operon](https://github.com/lukagray-dev/Operon), **Claude Code**, **Codex**, and other MCP-compatible AI agents.
 
-It publishes **two standard outputs**:
-- **Filtered MCP Registry v0.1 (GitHub Pages):** Daily health-checked snapshot of the official MCP Registry (dropping retired hosts, dead `404`/`5xx` endpoints, broken npm/PyPI packages, and non-MCP pages while retaining OAuth-gated `401`/`403` endpoints and first-party servers).
-  - Manifest: `https://lukagray-dev.github.io/O-Hub/v0.1/meta.json`
-  - First page: `https://lukagray-dev.github.io/O-Hub/v0.1/pages/0.json`
-  - Search index: `https://lukagray-dev.github.io/O-Hub/v0.1/search-index.json`
-- **Portable Plugin & Skills Catalog (`.agents/plugins/marketplace.json`):** Curated list of:
-  - **First-party local Rust MCP connectors** (standalone `<service>-mcp-bridge` repos with `.mcpb`/`.zip` releases and bundled `skills/`).
-  - **Featured third-party plugins & standalone Agent Skills** (`SKILL.md` repos linked directly from `marketplace.json`).
+Instead of mirroring 20,000+ unvetted servers from the upstream registry, O-Hub tracks:
+- **First-party local Rust MCP connectors** (`curation/first-party.json` — standalone `<service>-mcp-bridge` repos with `.mcpb`/`.zip` releases and bundled `skills/`).
+- **Popular official vendor remotes & community MCP servers** (`curation/curated.json` — daily health-checked via real HTTP/MCP `initialize` probes and npm/PyPI checks).
+- **Popular Agent Skills & plugin repositories** (`curation/skills.json` — Anthropic, OpenAI, Vercel, Cloudflare, Supabase, Remotion, Superpowers, etc.).
 
-See [docs/IDEA.md](docs/IDEA.md) for the vision and expansion roadmap.
+## Three Standard Outputs (from one curated list)
 
-## Add O-Hub in Operon
+| Output | Consumers | Location |
+| :--- | :--- | :--- |
+| **Codex / portable marketplace** | **Codex**, **Operon** (Git marketplace) | `.agents/plugins/marketplace.json` (+ `plugins/<slug>/`) |
+| **Claude Code marketplace** | **Claude Code** (`/plugin marketplace add`) | `.claude-plugin/marketplace.json` (+ `plugins/<slug>/`) |
+| **Static MCP Registry v0.1** | **Operon** (default, desktop & mobile, one-click npm install), other Registry v0.1 clients | `https://lukagray-dev.github.io/O-Hub/v0.1/meta.json` |
 
-1. Operon defaults **Settings → Connectors → Browse** to O-Hub once GitHub Pages is deployed (the Official MCP Registry remains selectable in the source picker).
-2. To add O-Hub's plugin & skills catalog manually, open **Settings → Connectors → Add → Add a marketplace** and enter `lukagray-dev/O-Hub`.
+## Add O-Hub
+
+- **Operon:** Default in **Settings → Connectors → Browse** (the **Official MCP Registry** remains selectable for the full long-tail registry). Or add `lukagray-dev/O-Hub` under **Add → Add a marketplace**.
+- **Claude Code:** `/plugin marketplace add lukagray-dev/O-Hub`
+- **Codex:** Add `https://github.com/lukagray-dev/O-Hub` as a marketplace source.
 
 ## Enable GitHub Pages (one-time repo setup)
 
-In GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Then run the **Sync & Deploy Filtered MCP Registry** workflow (`sync-registry.yml`).
+In GitHub repository **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Then run the **Sync & Deploy Curated O-Hub Catalog** workflow (`sync-registry.yml`).
 
 ## Naming Convention
 
@@ -31,4 +34,4 @@ First-party connector repositories use a trademark-safe descriptive format:
 
 ## Contributing
 
-To submit a plugin, skill repository, or registry curation override (`curation/allowlist.json`, `curation/denylist.json`, `curation/first-party.json`), see [CONTRIBUTING.md](CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) to propose a connector, skill repository, or curation override.

@@ -1,0 +1,9 @@
+{
+  "name": "huggingface",
+  "description": "Official Hugging Face MCP server for searching models, datasets, Spaces, and papers.",
+  "homepage": "https://huggingface.co/mcp",
+  "interface": {
+    "displayName": "Hugging Face"
+  },
+  "mcpServers": ".mcp.json"
+}

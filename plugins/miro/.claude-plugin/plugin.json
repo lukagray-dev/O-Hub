@@ -1,0 +1,6 @@
+{
+  "name": "miro",
+  "description": "Official Miro remote MCP server for reading and updating boards, frames, and diagrams.",
+  "homepage": "https://developers.miro.com/",
+  "mcpServers": "./.mcp.json"
+}

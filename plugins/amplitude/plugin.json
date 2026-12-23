@@ -1,0 +1,9 @@
+{
+  "name": "amplitude",
+  "description": "Official Amplitude remote MCP server for product analytics, charts, cohorts, and events.",
+  "homepage": "https://amplitude.com/docs",
+  "interface": {
+    "displayName": "Amplitude"
+  },
+  "mcpServers": ".mcp.json"
+}

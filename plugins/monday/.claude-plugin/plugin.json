@@ -1,0 +1,6 @@
+{
+  "name": "monday",
+  "description": "Official monday.com remote MCP server for boards, items, columns, and workflows.",
+  "homepage": "https://developer.monday.com/",
+  "mcpServers": "./.mcp.json"
+}

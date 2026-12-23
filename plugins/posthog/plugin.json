@@ -1,0 +1,9 @@
+{
+  "name": "posthog",
+  "description": "Official PostHog remote MCP server for analytics, feature flags, errors, and experiments.",
+  "homepage": "https://posthog.com/docs/model-context-protocol",
+  "interface": {
+    "displayName": "PostHog"
+  },
+  "mcpServers": ".mcp.json"
+}

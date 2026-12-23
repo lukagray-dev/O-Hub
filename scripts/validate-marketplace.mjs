@@ -1,73 +1,74 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const MARKETPLACE_PATH = ".agents/plugins/marketplace.json";
+const CODEX_MARKETPLACE_PATH = ".agents/plugins/marketplace.json";
+const CLAUDE_MARKETPLACE_PATH = ".claude-plugin/marketplace.json";
 const PLUGIN_MANIFEST_CANDIDATES = [
   "plugin.json",
   ".codex-plugin/plugin.json",
   ".claude-plugin/plugin.json",
 ];
 
+function isSafeRelativePluginPath(raw) {
+  if (typeof raw !== "string" || !raw.trim()) return false;
+  if (raw.startsWith("/") || raw.includes("\\") || raw.includes(":")) return false;
+  return !raw.split("/").includes("..");
+}
+
 function validateMarketplace(filePath) {
   const data = JSON.parse(fs.readFileSync(filePath, "utf8"));
   if (typeof data.name !== "string" || !data.name.trim()) {
-    throw new Error('marketplace.json must have a non-empty string "name"');
+    throw new Error(`${filePath} must have a non-empty string "name"`);
   }
   if (!Array.isArray(data.plugins)) {
-    throw new Error('marketplace.json must have a "plugins" array');
+    throw new Error(`${filePath} must have a "plugins" array`);
   }
   if (data.plugins.length > 512) {
-    throw new Error("marketplace.json exceeds 512 plugin entries");
+    throw new Error(`${filePath} exceeds 512 plugin entries`);
   }
 
   const seen = new Set();
   for (const [i, plugin] of data.plugins.entries()) {
     if (!plugin || typeof plugin.name !== "string" || !plugin.name.trim()) {
-      throw new Error(`plugins[${i}] is missing a valid "name"`);
+      throw new Error(`${filePath} plugins[${i}] is missing a valid "name"`);
     }
     if (seen.has(plugin.name)) {
-      throw new Error(`Duplicate plugin name: ${plugin.name}`);
+      throw new Error(`${filePath} duplicate plugin name: ${plugin.name}`);
     }
     seen.add(plugin.name);
 
     const src = plugin.source;
-    if (!src || typeof src !== "object") {
-      throw new Error(`plugins[${i}] (${plugin.name}) must have a valid "source" object`);
+    if (typeof src === "string") {
+      if (!isSafeRelativePluginPath(src)) {
+        throw new Error(`${filePath} plugins[${i}] (${plugin.name}) has an invalid local path`);
+      }
+      continue;
     }
-    if (src.source === "url" || src.source === "git-subdir") {
+    if (!src || typeof src !== "object") {
+      throw new Error(`${filePath} plugins[${i}] (${plugin.name}) must have a valid "source"`);
+    }
+    if (src.source === "local") {
+      if (!isSafeRelativePluginPath(src.path)) {
+        throw new Error(`${filePath} plugins[${i}] (${plugin.name}) has an invalid local "path"`);
+      }
+    } else if (src.source === "url" || src.source === "git-subdir") {
       const u = new URL(src.url);
       if (u.protocol !== "https:" || u.username || u.password || u.search || u.hash) {
-        throw new Error(`plugins[${i}] (${plugin.name}) must use a clean https:// Git URL`);
+        throw new Error(`${filePath} plugins[${i}] (${plugin.name}) must use a clean https:// Git URL`);
       }
-      if (
-        src.source === "git-subdir" &&
-        (typeof src.path !== "string" || !src.path.trim() || src.path.includes(".."))
-      ) {
-        throw new Error(`plugins[${i}] (${plugin.name}) has an invalid git-subdir "path"`);
+      if (src.source === "git-subdir" && !isSafeRelativePluginPath(src.path)) {
+        throw new Error(`${filePath} plugins[${i}] (${plugin.name}) has an invalid git-subdir "path"`);
       }
     } else if (typeof src.package !== "string" || !src.package.trim()) {
-      throw new Error(`plugins[${i}] (${plugin.name}) must declare source "url", "git-subdir", or "package"`);
+      throw new Error(
+        `${filePath} plugins[${i}] (${plugin.name}) must declare source "local", "url", "git-subdir", or "package"`,
+      );
     }
   }
   return data;
 }
 
 function validateCuration(curationDir) {
-  const allowlist = JSON.parse(fs.readFileSync(path.join(curationDir, "allowlist.json"), "utf8"));
-  if (!Array.isArray(allowlist.servers) || allowlist.servers.some((s) => typeof s !== "string" || !s.trim())) {
-    throw new Error('curation/allowlist.json must have a "servers" array of non-empty strings');
-  }
-
-  const denylist = JSON.parse(fs.readFileSync(path.join(curationDir, "denylist.json"), "utf8"));
-  if (
-    !Array.isArray(denylist.servers) ||
-    denylist.servers.some((item) =>
-      typeof item === "string" ? !item.trim() : typeof item?.name !== "string" || !item.name.trim(),
-    )
-  ) {
-    throw new Error('curation/denylist.json must have a "servers" array of names or { name, reason } objects');
-  }
-
   const firstParty = JSON.parse(fs.readFileSync(path.join(curationDir, "first-party.json"), "utf8"));
   if (!Array.isArray(firstParty.records)) {
     throw new Error('curation/first-party.json must have a "records" array');
@@ -86,16 +87,79 @@ function validateCuration(curationDir) {
     }
     seen.add(name);
   }
+
+  const curatedPath = path.join(curationDir, "curated.json");
+  let curatedCount = 0;
+  if (fs.existsSync(curatedPath)) {
+    const curated = JSON.parse(fs.readFileSync(curatedPath, "utf8"));
+    if (!Array.isArray(curated.entries)) {
+      throw new Error('curation/curated.json must have an "entries" array');
+    }
+    const seenSlugs = new Set();
+    for (const [i, entry] of curated.entries.entries()) {
+      if (typeof entry?.name !== "string" || !entry.name.trim()) {
+        throw new Error(`curation/curated.json entries[${i}] must have a "name"`);
+      }
+      if (typeof entry?.slug !== "string" || !/^[a-z0-9][a-z0-9_-]*$/.test(entry.slug)) {
+        throw new Error(`curation/curated.json entries[${i}] (${entry.name}) must have a valid lowercase "slug"`);
+      }
+      if (seenSlugs.has(entry.slug)) {
+        throw new Error(`curation/curated.json duplicate slug: ${entry.slug}`);
+      }
+      seenSlugs.add(entry.slug);
+      if (entry.skipProbe !== undefined && typeof entry.skipProbe !== "boolean") {
+        throw new Error(`curation/curated.json entries[${i}] (${entry.name}) skipProbe must be a boolean`);
+      }
+      const hasRemotes = Array.isArray(entry.remotes) && entry.remotes.length > 0;
+      const hasPackages = Array.isArray(entry.packages) && entry.packages.length > 0;
+      if (!hasRemotes && !hasPackages) {
+        throw new Error(`curation/curated.json entries[${i}] (${entry.name}) must declare remotes or packages`);
+      }
+    }
+    curatedCount = curated.entries.length;
+  }
+
+  const skillsPath = path.join(curationDir, "skills.json");
+  let skillsCount = 0;
+  if (fs.existsSync(skillsPath)) {
+    const skills = JSON.parse(fs.readFileSync(skillsPath, "utf8"));
+    if (!Array.isArray(skills.entries)) {
+      throw new Error('curation/skills.json must have an "entries" array');
+    }
+    const seenSkillNames = new Set();
+    for (const [i, entry] of skills.entries.entries()) {
+      if (typeof entry?.name !== "string" || !entry.name.trim()) {
+        throw new Error(`curation/skills.json entries[${i}] must have a "name"`);
+      }
+      if (seenSkillNames.has(entry.name)) {
+        throw new Error(`curation/skills.json duplicate name: ${entry.name}`);
+      }
+      seenSkillNames.add(entry.name);
+      const u = new URL(entry.url);
+      if (u.protocol !== "https:" || u.username || u.password || u.search || u.hash) {
+        throw new Error(`curation/skills.json entries[${i}] (${entry.name}) must use a clean https:// URL`);
+      }
+      if (entry.path !== undefined && !isSafeRelativePluginPath(entry.path)) {
+        throw new Error(`curation/skills.json entries[${i}] (${entry.name}) has an invalid "path"`);
+      }
+    }
+    skillsCount = skills.entries.length;
+  }
+
+  if (firstParty.records.length + curatedCount + skillsCount > 512) {
+    throw new Error("Total curated entries (first-party + curated + skills) exceed 512.");
+  }
+
   return {
-    allowlist: allowlist.servers.length,
-    denylist: denylist.servers.length,
     firstParty: firstParty.records.length,
+    curated: curatedCount,
+    skills: skillsCount,
   };
 }
 
 async function checkGithubPluginExists(plugin) {
   const src = plugin.source;
-  if (src?.source !== "url" && src?.source !== "git-subdir") return;
+  if (!src || typeof src !== "object" || (src.source !== "url" && src.source !== "git-subdir")) return;
   const parsed = new URL(src.url);
   if (parsed.hostname !== "github.com") return;
   const parts = parsed.pathname.replace(/\.git$/, "").split("/").filter(Boolean);
@@ -126,24 +190,36 @@ async function checkGithubPluginExists(plugin) {
     }
   }
   if (!foundManifest) {
-    throw new Error(`${plugin.name}: no plugin.json found in ${owner}/${repo} (${prefix || "/"})`);
+    // Allow skill-only repos that ship a root skills/ directory without plugin.json.
+    const skillsRes = await fetch(
+      `https://api.github.com/repos/${owner}/${repo}/contents/${prefix}skills?ref=${encodeURIComponent(branch)}`,
+      { headers },
+    );
+    if (!skillsRes.ok) {
+      throw new Error(`${plugin.name}: no plugin.json or skills/ directory found in ${owner}/${repo} (${prefix || "/"})`);
+    }
   }
 }
 
 async function main() {
   const args = new Set(process.argv.slice(2));
-  const data = validateMarketplace(MARKETPLACE_PATH);
-  console.log(`OK: ${data.plugins.length} plugin entries valid in ${MARKETPLACE_PATH}.`);
+  const codexData = validateMarketplace(CODEX_MARKETPLACE_PATH);
+  console.log(`OK: ${codexData.plugins.length} plugin entries valid in ${CODEX_MARKETPLACE_PATH}.`);
+
+  if (fs.existsSync(CLAUDE_MARKETPLACE_PATH)) {
+    const claudeData = validateMarketplace(CLAUDE_MARKETPLACE_PATH);
+    console.log(`OK: ${claudeData.plugins.length} plugin entries valid in ${CLAUDE_MARKETPLACE_PATH}.`);
+  }
 
   if (args.has("--check-curation")) {
     const counts = validateCuration("curation");
     console.log(
-      `OK: curation files valid (allowlist=${counts.allowlist}, denylist=${counts.denylist}, first-party=${counts.firstParty}).`,
+      `OK: curation valid (first-party=${counts.firstParty}, curated=${counts.curated}, skills=${counts.skills}).`,
     );
   }
 
   if (args.has("--check-remote")) {
-    for (const plugin of data.plugins) {
+    for (const plugin of codexData.plugins) {
       await checkGithubPluginExists(plugin);
     }
     console.log("OK: remote plugin repository checks passed.");

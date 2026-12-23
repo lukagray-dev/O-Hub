@@ -1,0 +1,9 @@
+{
+  "name": "canva",
+  "description": "Official Canva remote MCP server for creating, searching, reviewing, and exporting designs.",
+  "homepage": "https://www.canva.dev/",
+  "interface": {
+    "displayName": "Canva"
+  },
+  "mcpServers": ".mcp.json"
+}

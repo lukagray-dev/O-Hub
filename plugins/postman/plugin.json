@@ -1,0 +1,9 @@
+{
+  "name": "postman",
+  "description": "Official Postman remote MCP server for workspaces, collections, API specs, and tests.",
+  "homepage": "https://www.postman.com/",
+  "interface": {
+    "displayName": "Postman"
+  },
+  "mcpServers": ".mcp.json"
+}

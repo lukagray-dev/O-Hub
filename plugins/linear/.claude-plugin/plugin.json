@@ -1,0 +1,6 @@
+{
+  "name": "linear",
+  "description": "Official Linear remote MCP server for issues, projects, cycles, teams, and comments.",
+  "homepage": "https://linear.app/docs/mcp",
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "name": "superpowers",
+      "displayName": "Superpowers",
+      "description": "Popular agentic coding workflow skills (brainstorming, planning, TDD, debugging, code review).",
+      "url": "https://github.com/obra/superpowers"
+    },
+    {
+      "name": "anthropic-skills",
+      "displayName": "Anthropic Agent Skills",
+      "description": "Official Anthropic Agent Skills collection for documents (PDF, DOCX, XLSX, PPTX), design, and dev workflows.",
+      "url": "https://github.com/anthropics/skills"
+    },
+    {
+      "name": "anthropic-knowledge-work-plugins",
+      "displayName": "Anthropic Knowledge Work Plugins",
+      "description": "Official Anthropic plugins and skills for productivity, product management, sales, and support.",
+      "url": "https://github.com/anthropics/knowledge-work-plugins"
+    },
+    {
+      "name": "openai-plugins",
+      "displayName": "OpenAI Plugins",
+      "description": "Official OpenAI plugin and skill examples for Codex and MCP-compatible agents.",
+      "url": "https://github.com/openai/plugins"
+    },
+    {
+      "name": "vercel-agent-skills",
+      "displayName": "Vercel Agent Skills",
+      "description": "Official Vercel Agent Skills for React, Next.js, web design guidelines, and deployment workflows.",
+      "url": "https://github.com/vercel-labs/agent-skills"
+    },
+    {
+      "name": "cloudflare-skills",
+      "displayName": "Cloudflare Skills",
+      "description": "Official Cloudflare skills and plugins for Workers, Pages, Durable Objects, and platform workflows.",
+      "url": "https://github.com/cloudflare/skills"
+    },
+    {
+      "name": "supabase-agent-skills",
+      "displayName": "Supabase Agent Skills",
+      "description": "Official Supabase skills for Postgres best practices, schema design, RLS, and migrations.",
+      "url": "https://github.com/supabase/agent-skills"
+    },
+    {
+      "name": "remotion-skills",
+      "displayName": "Remotion Skills",
+      "description": "Official Remotion skills for building programmatic videos in React.",
+      "url": "https://github.com/remotion-dev/skills"
+    }
+  ]
+}

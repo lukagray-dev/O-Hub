@@ -1,0 +1,10 @@
+{
+  "name": "playwright",
+  "description": "Official Microsoft Playwright MCP server for browser automation using structured accessibility snapshots.",
+  "homepage": "https://github.com/microsoft/playwright-mcp",
+  "repository": "https://github.com/microsoft/playwright-mcp",
+  "interface": {
+    "displayName": "Playwright"
+  },
+  "mcpServers": ".mcp.json"
+}

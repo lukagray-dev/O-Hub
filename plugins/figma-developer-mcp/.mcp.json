@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "figma-developer-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "figma-developer-mcp@0.13.3"
+      ]
+    }
+  }
+}

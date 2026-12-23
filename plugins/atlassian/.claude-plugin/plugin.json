@@ -1,0 +1,6 @@
+{
+  "name": "atlassian",
+  "description": "Official Atlassian remote MCP server for Jira issues, Confluence pages, and projects.",
+  "homepage": "https://www.atlassian.com/platform/remote-mcp-server",
+  "mcpServers": "./.mcp.json"
+}

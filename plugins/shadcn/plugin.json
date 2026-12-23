@@ -1,0 +1,10 @@
+{
+  "name": "shadcn",
+  "description": "Official shadcn/ui CLI MCP server for browsing, searching, and installing UI registry components.",
+  "homepage": "https://ui.shadcn.com/docs/mcp",
+  "repository": "https://github.com/shadcn-ui/ui",
+  "interface": {
+    "displayName": "shadcn/ui"
+  },
+  "mcpServers": ".mcp.json"
+}

@@ -1,0 +1,6 @@
+{
+  "name": "figma",
+  "description": "Official Figma remote MCP server for reading designs, layout context, variables, and assets.",
+  "homepage": "https://developers.figma.com/docs/figma-mcp-server/",
+  "mcpServers": "./.mcp.json"
+}

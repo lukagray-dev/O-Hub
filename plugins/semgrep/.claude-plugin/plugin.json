@@ -1,0 +1,6 @@
+{
+  "name": "semgrep",
+  "description": "Official Semgrep remote MCP server for security scanning, findings, and rule lookups.",
+  "homepage": "https://semgrep.dev/",
+  "mcpServers": "./.mcp.json"
+}

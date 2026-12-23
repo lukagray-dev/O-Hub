@@ -1,0 +1,7 @@
+{
+  "name": "tavily",
+  "description": "Web search, extraction, and research MCP server built for AI agents.",
+  "homepage": "https://tavily.com/",
+  "repository": "https://github.com/tavily-ai/tavily-mcp",
+  "mcpServers": "./.mcp.json"
+}

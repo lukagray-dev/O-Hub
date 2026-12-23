@@ -1,0 +1,10 @@
+{
+  "name": "cloudflare-observability",
+  "description": "Official Cloudflare observability MCP server for Workers logs, metrics, and diagnostics.",
+  "homepage": "https://developers.cloudflare.com/agents/model-context-protocol/",
+  "repository": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "interface": {
+    "displayName": "Cloudflare Observability"
+  },
+  "mcpServers": ".mcp.json"
+}

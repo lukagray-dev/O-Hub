@@ -1,0 +1,6 @@
+{
+  "name": "gitlab",
+  "description": "Official GitLab remote MCP server for projects, merge requests, issues, and CI/CD pipelines.",
+  "homepage": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+  "mcpServers": "./.mcp.json"
+}

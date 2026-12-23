@@ -1,0 +1,7 @@
+{
+  "name": "context7",
+  "description": "Up-to-date, version-specific documentation and code examples for libraries and frameworks.",
+  "homepage": "https://context7.com/",
+  "repository": "https://github.com/upstash/context7",
+  "mcpServers": "./.mcp.json"
+}

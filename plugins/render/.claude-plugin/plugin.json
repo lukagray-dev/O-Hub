@@ -1,0 +1,6 @@
+{
+  "name": "render",
+  "description": "Official Render remote MCP server for services, deploys, logs, and databases.",
+  "homepage": "https://render.com/docs/mcp-server",
+  "mcpServers": "./.mcp.json"
+}

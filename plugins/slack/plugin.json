@@ -1,0 +1,9 @@
+{
+  "name": "slack",
+  "description": "Official Slack remote MCP server for searching messages, channels, threads, and canvases.",
+  "homepage": "https://api.slack.com/",
+  "interface": {
+    "displayName": "Slack"
+  },
+  "mcpServers": ".mcp.json"
+}

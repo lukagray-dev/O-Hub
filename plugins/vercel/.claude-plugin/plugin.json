@@ -1,0 +1,6 @@
+{
+  "name": "vercel",
+  "description": "Official Vercel remote MCP server for deployments, projects, logs, and documentation.",
+  "homepage": "https://vercel.com/docs/mcp/vercel-mcp",
+  "mcpServers": "./.mcp.json"
+}

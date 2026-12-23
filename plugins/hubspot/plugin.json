@@ -1,0 +1,9 @@
+{
+  "name": "hubspot",
+  "description": "Official HubSpot remote MCP server for CRM contacts, companies, deals, and tickets.",
+  "homepage": "https://developers.hubspot.com/",
+  "interface": {
+    "displayName": "HubSpot"
+  },
+  "mcpServers": ".mcp.json"
+}

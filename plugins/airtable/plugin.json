@@ -1,0 +1,9 @@
+{
+  "name": "airtable",
+  "description": "Official Airtable remote MCP server for bases, tables, schemas, and record workflows.",
+  "homepage": "https://airtable.com/developers/web/api/introduction",
+  "interface": {
+    "displayName": "Airtable"
+  },
+  "mcpServers": ".mcp.json"
+}

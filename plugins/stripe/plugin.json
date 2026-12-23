@@ -1,0 +1,9 @@
+{
+  "name": "stripe",
+  "description": "Official Stripe remote MCP server for customers, payments, invoices, subscriptions, and docs.",
+  "homepage": "https://docs.stripe.com/mcp",
+  "interface": {
+    "displayName": "Stripe"
+  },
+  "mcpServers": ".mcp.json"
+}

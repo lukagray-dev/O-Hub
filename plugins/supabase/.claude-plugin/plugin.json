@@ -1,0 +1,7 @@
+{
+  "name": "supabase",
+  "description": "Official Supabase MCP server for projects, Postgres queries, migrations, Edge Functions, and logs.",
+  "homepage": "https://supabase.com/docs/guides/getting-started/mcp",
+  "repository": "https://github.com/supabase-community/supabase-mcp",
+  "mcpServers": "./.mcp.json"
+}

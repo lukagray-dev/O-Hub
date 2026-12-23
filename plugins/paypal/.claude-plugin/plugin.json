@@ -1,0 +1,6 @@
+{
+  "name": "paypal",
+  "description": "Official PayPal remote MCP server for invoices, orders, disputes, and payment operations.",
+  "homepage": "https://developer.paypal.com/",
+  "mcpServers": "./.mcp.json"
+}

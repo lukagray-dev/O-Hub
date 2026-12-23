@@ -1,0 +1,9 @@
+{
+  "name": "apify",
+  "description": "Official Apify remote MCP server for running Actors and extracting web data at scale.",
+  "homepage": "https://docs.apify.com/",
+  "interface": {
+    "displayName": "Apify"
+  },
+  "mcpServers": ".mcp.json"
+}

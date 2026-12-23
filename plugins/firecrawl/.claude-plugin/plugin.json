@@ -1,0 +1,7 @@
+{
+  "name": "firecrawl",
+  "description": "Official Firecrawl MCP server for scraping, crawling, and extracting structured web data.",
+  "homepage": "https://www.firecrawl.dev/",
+  "repository": "https://github.com/mendableai/firecrawl-mcp-server",
+  "mcpServers": "./.mcp.json"
+}

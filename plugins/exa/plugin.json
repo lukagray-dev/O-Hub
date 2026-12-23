@@ -1,0 +1,10 @@
+{
+  "name": "exa",
+  "description": "Neural web search and content retrieval MCP server for agents and coding workflows.",
+  "homepage": "https://exa.ai/",
+  "repository": "https://github.com/exa-labs/exa-mcp-server",
+  "interface": {
+    "displayName": "Exa"
+  },
+  "mcpServers": ".mcp.json"
+}

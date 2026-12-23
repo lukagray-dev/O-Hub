@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 
 import { resolveServerKey } from "../scripts/lib/filters.mjs";
+import { writeMarketplaceCatalogs } from "../scripts/lib/marketplace-output.mjs";
 import { writeStaticRegistry } from "../scripts/lib/registry-output.mjs";
 
 test("writeStaticRegistry emits paginated v0.1 files, search index, and SHA-256 server records", () => {
@@ -55,6 +56,80 @@ test("writeStaticRegistry emits paginated v0.1 files, search index, and SHA-256 
     assert.equal(serverFile.server.name, "io.example/server-3");
     assert.equal(serverFile._meta["io.o-hub/health"].status, "package_verified");
     assert.equal(fs.existsSync(path.join(tmpDir, "index.html")), true);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test("writeMarketplaceCatalogs emits Codex, Claude, and portable plugin manifests", () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "ohub-mkt-"));
+  try {
+    const summary = writeMarketplaceCatalogs({
+      repoRoot: tmpDir,
+      keptRecords: [
+        {
+          slug: "linear",
+          record: {
+            server: {
+              name: "app.linear/linear",
+              title: "Linear",
+              description: "Official Linear MCP",
+              remotes: [{ type: "streamable-http", url: "https://mcp.linear.app/mcp" }],
+              packages: [],
+            },
+          },
+        },
+        {
+          slug: "shadcn",
+          record: {
+            server: {
+              name: "com.shadcn/mcp",
+              title: "shadcn/ui",
+              description: "shadcn CLI MCP",
+              remotes: [],
+              packages: [
+                {
+                  registryType: "npm",
+                  identifier: "shadcn",
+                  version: "4.24.1",
+                  packageArguments: [{ type: "positional", value: "mcp" }],
+                },
+              ],
+            },
+          },
+        },
+      ],
+      skillsEntries: [
+        {
+          name: "anthropic-skills",
+          displayName: "Anthropic Agent Skills",
+          description: "Official Anthropic skills",
+          url: "https://github.com/anthropics/skills",
+        },
+      ],
+    });
+
+    assert.equal(summary.mcpCount, 2);
+    assert.equal(summary.skillsCount, 1);
+    assert.equal(summary.total, 3);
+
+    const codex = JSON.parse(fs.readFileSync(path.join(tmpDir, ".agents/plugins/marketplace.json"), "utf8"));
+    const claude = JSON.parse(fs.readFileSync(path.join(tmpDir, ".claude-plugin/marketplace.json"), "utf8"));
+    assert.equal(codex.plugins.length, 3);
+    assert.equal(claude.plugins.length, 3);
+    assert.deepEqual(codex.plugins[0].source, { source: "local", path: "./plugins/linear" });
+    assert.equal(claude.plugins[0].source, "./plugins/linear");
+
+    const linearMcp = JSON.parse(fs.readFileSync(path.join(tmpDir, "plugins/linear/.mcp.json"), "utf8"));
+    assert.equal(linearMcp.mcpServers.linear.type, "http");
+    assert.equal(linearMcp.mcpServers.linear.url, "https://mcp.linear.app/mcp");
+
+    const shadcnMcp = JSON.parse(fs.readFileSync(path.join(tmpDir, "plugins/shadcn/.mcp.json"), "utf8"));
+    assert.deepEqual(shadcnMcp.mcpServers.shadcn.args, ["-y", "shadcn@4.24.1", "mcp"]);
+    assert.equal(
+      fs.existsSync(path.join(tmpDir, "plugins/linear/.claude-plugin/plugin.json")),
+      true,
+    );
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

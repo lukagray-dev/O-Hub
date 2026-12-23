@@ -1,0 +1,9 @@
+{
+  "name": "box",
+  "description": "Official Box remote MCP server for searching, reading, and managing cloud files and folders.",
+  "homepage": "https://developer.box.com/",
+  "interface": {
+    "displayName": "Box"
+  },
+  "mcpServers": ".mcp.json"
+}

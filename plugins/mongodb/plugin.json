@@ -1,0 +1,10 @@
+{
+  "name": "mongodb",
+  "description": "Official MongoDB local MCP server for inspecting collections, running aggregations, and Atlas management.",
+  "homepage": "https://www.mongodb.com/docs/mcp-server/",
+  "repository": "https://github.com/mongodb-js/mongodb-mcp-server",
+  "interface": {
+    "displayName": "MongoDB"
+  },
+  "mcpServers": ".mcp.json"
+}

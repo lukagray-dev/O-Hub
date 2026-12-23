@@ -1,0 +1,7 @@
+{
+  "name": "chrome-devtools",
+  "description": "Official Chrome DevTools MCP server for debugging, performance traces, network inspection, and browser control.",
+  "homepage": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "repository": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+  "mcpServers": "./.mcp.json"
+}

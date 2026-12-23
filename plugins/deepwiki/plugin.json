@@ -1,0 +1,9 @@
+{
+  "name": "deepwiki",
+  "description": "Ask questions and browse AI-generated documentation and structure for public GitHub repositories.",
+  "homepage": "https://deepwiki.com/",
+  "interface": {
+    "displayName": "DeepWiki"
+  },
+  "mcpServers": ".mcp.json"
+}

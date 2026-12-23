@@ -1,0 +1,7 @@
+{
+  "name": "sentry",
+  "description": "Official Sentry remote MCP server for inspecting issues, stack traces, and releases.",
+  "homepage": "https://mcp.sentry.dev/",
+  "repository": "https://github.com/getsentry/sentry-mcp",
+  "mcpServers": "./.mcp.json"
+}

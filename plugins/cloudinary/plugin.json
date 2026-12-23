@@ -1,0 +1,9 @@
+{
+  "name": "cloudinary",
+  "description": "Official Cloudinary remote MCP server for uploading, searching, and transforming media assets.",
+  "homepage": "https://cloudinary.com/documentation/",
+  "interface": {
+    "displayName": "Cloudinary"
+  },
+  "mcpServers": ".mcp.json"
+}

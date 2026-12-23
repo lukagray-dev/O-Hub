@@ -1,0 +1,6 @@
+{
+  "name": "square",
+  "description": "Official Square remote MCP server for catalog, orders, customers, and payment APIs.",
+  "homepage": "https://developer.squareup.com/",
+  "mcpServers": "./.mcp.json"
+}

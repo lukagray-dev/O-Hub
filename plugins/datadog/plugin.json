@@ -1,0 +1,9 @@
+{
+  "name": "datadog",
+  "description": "Official Datadog remote MCP server for logs, metrics, monitors, and incident investigation.",
+  "homepage": "https://docs.datadoghq.com/",
+  "interface": {
+    "displayName": "Datadog"
+  },
+  "mcpServers": ".mcp.json"
+}

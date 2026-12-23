@@ -1,0 +1,586 @@
+{
+  "entries": [
+    {
+      "slug": "github",
+      "name": "com.github/github-mcp-server",
+      "title": "GitHub",
+      "description": "Official GitHub remote MCP server for repositories, issues, pull requests, actions, and code search.",
+      "websiteUrl": "https://github.com/github/github-mcp-server",
+      "repository": { "url": "https://github.com/github/github-mcp-server" },
+      "remotes": [{ "type": "streamable-http", "url": "https://api.githubcopilot.com/mcp/" }],
+      "category": "Developer Tools"
+    },
+    {
+      "slug": "gitlab",
+      "name": "com.gitlab/mcp",
+      "title": "GitLab",
+      "description": "Official GitLab remote MCP server for projects, merge requests, issues, and CI/CD pipelines.",
+      "websiteUrl": "https://docs.gitlab.com/user/gitlab_duo/model_context_protocol/mcp_server/",
+      "remotes": [{ "type": "streamable-http", "url": "https://gitlab.com/api/v4/mcp" }],
+      "category": "Developer Tools"
+    },
+    {
+      "slug": "deepwiki",
+      "name": "com.devin/deepwiki",
+      "title": "DeepWiki",
+      "description": "Ask questions and browse AI-generated documentation and structure for public GitHub repositories.",
+      "websiteUrl": "https://deepwiki.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.deepwiki.com/mcp" }],
+      "category": "Developer Tools"
+    },
+    {
+      "slug": "context7",
+      "name": "io.github.upstash/context7",
+      "title": "Context7",
+      "description": "Up-to-date, version-specific documentation and code examples for libraries and frameworks.",
+      "websiteUrl": "https://context7.com/",
+      "repository": { "url": "https://github.com/upstash/context7" },
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.context7.com/mcp" }],
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@upstash/context7-mcp",
+          "version": "4.9.19",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Developer Tools"
+    },
+    {
+      "slug": "huggingface",
+      "name": "co.huggingface/mcp",
+      "title": "Hugging Face",
+      "description": "Official Hugging Face MCP server for searching models, datasets, Spaces, and papers.",
+      "websiteUrl": "https://huggingface.co/mcp",
+      "remotes": [{ "type": "streamable-http", "url": "https://huggingface.co/mcp" }],
+      "category": "AI & Data"
+    },
+    {
+      "slug": "cloudflare-docs",
+      "name": "com.cloudflare/docs-mcp",
+      "title": "Cloudflare Docs",
+      "description": "Official Cloudflare documentation search MCP server (Workers, Pages, R2, D1, Zero Trust).",
+      "websiteUrl": "https://developers.cloudflare.com/",
+      "repository": { "url": "https://github.com/cloudflare/mcp-server-cloudflare" },
+      "remotes": [{ "type": "streamable-http", "url": "https://docs.mcp.cloudflare.com/mcp" }],
+      "category": "Cloud & Hosting"
+    },
+    {
+      "slug": "cloudflare",
+      "name": "com.cloudflare/mcp",
+      "title": "Cloudflare",
+      "description": "Official Cloudflare API remote MCP server for managing Workers, storage, DNS, and accounts.",
+      "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/",
+      "repository": { "url": "https://github.com/cloudflare/mcp-server-cloudflare" },
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.cloudflare.com/mcp" }],
+      "category": "Cloud & Hosting"
+    },
+    {
+      "slug": "cloudflare-observability",
+      "name": "com.cloudflare/observability-mcp",
+      "title": "Cloudflare Observability",
+      "description": "Official Cloudflare observability MCP server for Workers logs, metrics, and diagnostics.",
+      "websiteUrl": "https://developers.cloudflare.com/agents/model-context-protocol/",
+      "repository": { "url": "https://github.com/cloudflare/mcp-server-cloudflare" },
+      "remotes": [{ "type": "streamable-http", "url": "https://observability.mcp.cloudflare.com/mcp" }],
+      "category": "Cloud & Hosting"
+    },
+    {
+      "slug": "vercel",
+      "name": "com.vercel/mcp",
+      "title": "Vercel",
+      "description": "Official Vercel remote MCP server for deployments, projects, logs, and documentation.",
+      "websiteUrl": "https://vercel.com/docs/mcp/vercel-mcp",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.vercel.com" }],
+      "category": "Cloud & Hosting"
+    },
+    {
+      "slug": "netlify",
+      "name": "com.netlify/mcp",
+      "title": "Netlify",
+      "description": "Official Netlify remote MCP server for creating, deploying, and managing sites and functions.",
+      "websiteUrl": "https://docs.netlify.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://netlify-mcp.netlify.app/mcp" }],
+      "category": "Cloud & Hosting"
+    },
+    {
+      "slug": "render",
+      "name": "com.render/mcp",
+      "title": "Render",
+      "description": "Official Render remote MCP server for services, deploys, logs, and databases.",
+      "websiteUrl": "https://render.com/docs/mcp-server",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.render.com/mcp" }],
+      "category": "Cloud & Hosting"
+    },
+    {
+      "slug": "postman",
+      "name": "com.postman/mcp",
+      "title": "Postman",
+      "description": "Official Postman remote MCP server for workspaces, collections, API specs, and tests.",
+      "websiteUrl": "https://www.postman.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.postman.com/mcp" }],
+      "category": "Developer Tools"
+    },
+    {
+      "slug": "sentry",
+      "name": "io.sentry/mcp",
+      "title": "Sentry",
+      "description": "Official Sentry remote MCP server for inspecting issues, stack traces, and releases.",
+      "websiteUrl": "https://mcp.sentry.dev/",
+      "repository": { "url": "https://github.com/getsentry/sentry-mcp" },
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.sentry.dev/mcp" }],
+      "category": "Observability"
+    },
+    {
+      "slug": "datadog",
+      "name": "com.datadoghq/mcp",
+      "title": "Datadog",
+      "description": "Official Datadog remote MCP server for logs, metrics, monitors, and incident investigation.",
+      "websiteUrl": "https://docs.datadoghq.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp" }],
+      "category": "Observability"
+    },
+    {
+      "slug": "notion",
+      "name": "com.notion/mcp",
+      "title": "Notion",
+      "description": "Official Notion remote MCP server for searching, reading, creating, and updating pages and databases.",
+      "websiteUrl": "https://developers.notion.com/docs/mcp",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.notion.com/mcp" }],
+      "category": "Productivity"
+    },
+    {
+      "slug": "linear",
+      "name": "app.linear/linear",
+      "title": "Linear",
+      "description": "Official Linear remote MCP server for issues, projects, cycles, teams, and comments.",
+      "websiteUrl": "https://linear.app/docs/mcp",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.linear.app/mcp" }],
+      "category": "Productivity"
+    },
+    {
+      "slug": "atlassian",
+      "name": "com.atlassian/atlassian-mcp-server",
+      "title": "Atlassian Rovo",
+      "description": "Official Atlassian remote MCP server for Jira issues, Confluence pages, and projects.",
+      "websiteUrl": "https://www.atlassian.com/platform/remote-mcp-server",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.atlassian.com/v2/mcp" }],
+      "category": "Productivity"
+    },
+    {
+      "slug": "asana",
+      "name": "com.asana/mcp",
+      "title": "Asana",
+      "description": "Official Asana remote MCP server for tasks, projects, goals, and workspace search.",
+      "websiteUrl": "https://developers.asana.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.asana.com/v2/mcp" }],
+      "category": "Productivity"
+    },
+    {
+      "slug": "monday",
+      "name": "com.monday/mcp",
+      "title": "monday.com",
+      "description": "Official monday.com remote MCP server for boards, items, columns, and workflows.",
+      "websiteUrl": "https://developer.monday.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.monday.com/mcp" }],
+      "category": "Productivity"
+    },
+    {
+      "slug": "figma",
+      "name": "com.figma.mcp/mcp",
+      "title": "Figma",
+      "description": "Official Figma remote MCP server for reading designs, layout context, variables, and assets.",
+      "websiteUrl": "https://developers.figma.com/docs/figma-mcp-server/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.figma.com/mcp" }],
+      "category": "Design"
+    },
+    {
+      "slug": "canva",
+      "name": "com.canva/mcp",
+      "title": "Canva",
+      "description": "Official Canva remote MCP server for creating, searching, reviewing, and exporting designs.",
+      "websiteUrl": "https://www.canva.dev/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.canva.com/mcp" }],
+      "category": "Design"
+    },
+    {
+      "slug": "miro",
+      "name": "com.miro/mcp",
+      "title": "Miro",
+      "description": "Official Miro remote MCP server for reading and updating boards, frames, and diagrams.",
+      "websiteUrl": "https://developers.miro.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.miro.com" }],
+      "category": "Design"
+    },
+    {
+      "slug": "webflow",
+      "name": "com.webflow/mcp",
+      "title": "Webflow",
+      "description": "Official Webflow remote MCP server for sites, CMS collections, pages, and publishing.",
+      "websiteUrl": "https://developers.webflow.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.webflow.com/mcp" }],
+      "category": "Design"
+    },
+    {
+      "slug": "cloudinary",
+      "name": "com.cloudinary/asset-management",
+      "title": "Cloudinary",
+      "description": "Official Cloudinary remote MCP server for uploading, searching, and transforming media assets.",
+      "websiteUrl": "https://cloudinary.com/documentation/",
+      "remotes": [{ "type": "streamable-http", "url": "https://asset-management.mcp.cloudinary.com/mcp" }],
+      "category": "Media"
+    },
+    {
+      "slug": "supabase",
+      "name": "com.supabase/mcp",
+      "title": "Supabase",
+      "description": "Official Supabase MCP server for projects, Postgres queries, migrations, Edge Functions, and logs.",
+      "websiteUrl": "https://supabase.com/docs/guides/getting-started/mcp",
+      "repository": { "url": "https://github.com/supabase-community/supabase-mcp" },
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.supabase.com/mcp" }],
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@supabase/mcp-server-supabase",
+          "version": "0.22.0",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Databases"
+    },
+    {
+      "slug": "neon",
+      "name": "com.neon/mcp",
+      "title": "Neon",
+      "description": "Official Neon remote MCP server for serverless Postgres projects, branches, and SQL queries.",
+      "websiteUrl": "https://neon.tech/docs/ai/neon-mcp-server",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.neon.tech/mcp" }],
+      "category": "Databases"
+    },
+    {
+      "slug": "prisma",
+      "name": "io.prisma/mcp",
+      "title": "Prisma",
+      "description": "Official Prisma MCP server for Prisma Postgres databases, schema migrations, and studio workflows.",
+      "websiteUrl": "https://www.prisma.io/docs/postgres/integrations/mcp-server",
+      "repository": { "url": "https://github.com/prisma/prisma" },
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.prisma.io/mcp" }],
+      "category": "Databases"
+    },
+    {
+      "slug": "planetscale",
+      "name": "com.planetscale/mcp",
+      "title": "PlanetScale",
+      "description": "Official PlanetScale remote MCP server for databases, branches, schemas, and insights.",
+      "websiteUrl": "https://planetscale.com/docs/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.pscale.dev/mcp" }],
+      "category": "Databases"
+    },
+    {
+      "slug": "mongodb",
+      "name": "com.mongodb/mcp-server",
+      "title": "MongoDB",
+      "description": "Official MongoDB local MCP server for inspecting collections, running aggregations, and Atlas management.",
+      "websiteUrl": "https://www.mongodb.com/docs/mcp-server/",
+      "repository": { "url": "https://github.com/mongodb-js/mongodb-mcp-server" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "mongodb-mcp-server",
+          "version": "3.6.0",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Databases"
+    },
+    {
+      "slug": "stripe",
+      "name": "com.stripe/mcp",
+      "title": "Stripe",
+      "description": "Official Stripe remote MCP server for customers, payments, invoices, subscriptions, and docs.",
+      "websiteUrl": "https://docs.stripe.com/mcp",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.stripe.com" }],
+      "category": "Business & Payments"
+    },
+    {
+      "slug": "paypal",
+      "name": "com.paypal/mcp",
+      "title": "PayPal",
+      "description": "Official PayPal remote MCP server for invoices, orders, disputes, and payment operations.",
+      "websiteUrl": "https://developer.paypal.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.paypal.com/mcp" }],
+      "category": "Business & Payments"
+    },
+    {
+      "slug": "square",
+      "name": "com.squareup/mcp",
+      "title": "Square",
+      "description": "Official Square remote MCP server for catalog, orders, customers, and payment APIs.",
+      "websiteUrl": "https://developer.squareup.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.squareup.com/mcp" }],
+      "category": "Business & Payments"
+    },
+    {
+      "slug": "hubspot",
+      "name": "com.hubspot/mcp",
+      "title": "HubSpot",
+      "description": "Official HubSpot remote MCP server for CRM contacts, companies, deals, and tickets.",
+      "websiteUrl": "https://developers.hubspot.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.hubspot.com" }],
+      "category": "CRM & Support"
+    },
+    {
+      "slug": "intercom",
+      "name": "com.intercom/mcp",
+      "title": "Intercom",
+      "description": "Official Intercom remote MCP server for conversations, contacts, and support insights.",
+      "websiteUrl": "https://developers.intercom.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.intercom.com/mcp" }],
+      "category": "CRM & Support"
+    },
+    {
+      "slug": "slack",
+      "name": "com.slack/mcp",
+      "title": "Slack",
+      "description": "Official Slack remote MCP server for searching messages, channels, threads, and canvases.",
+      "websiteUrl": "https://api.slack.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.slack.com/mcp" }],
+      "category": "Communication"
+    },
+    {
+      "slug": "box",
+      "name": "com.box/mcp",
+      "title": "Box",
+      "description": "Official Box remote MCP server for searching, reading, and managing cloud files and folders.",
+      "websiteUrl": "https://developer.box.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.box.com" }],
+      "category": "Storage"
+    },
+    {
+      "slug": "airtable",
+      "name": "com.airtable/mcp",
+      "title": "Airtable",
+      "description": "Official Airtable remote MCP server for bases, tables, schemas, and record workflows.",
+      "websiteUrl": "https://airtable.com/developers/web/api/introduction",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.airtable.com/mcp" }],
+      "category": "Productivity"
+    },
+    {
+      "slug": "firecrawl",
+      "name": "dev.firecrawl/mcp",
+      "title": "Firecrawl",
+      "description": "Official Firecrawl MCP server for scraping, crawling, and extracting structured web data.",
+      "websiteUrl": "https://www.firecrawl.dev/",
+      "repository": { "url": "https://github.com/mendableai/firecrawl-mcp-server" },
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.firecrawl.dev/mcp" }],
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "firecrawl-mcp",
+          "version": "3.47.0",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Web & Search"
+    },
+    {
+      "slug": "exa",
+      "name": "ai.exa/mcp",
+      "title": "Exa",
+      "description": "Neural web search and content retrieval MCP server for agents and coding workflows.",
+      "websiteUrl": "https://exa.ai/",
+      "repository": { "url": "https://github.com/exa-labs/exa-mcp-server" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "exa-mcp-server",
+          "version": "3.7.0",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Web & Search"
+    },
+    {
+      "slug": "tavily",
+      "name": "com.tavily/mcp",
+      "title": "Tavily",
+      "description": "Web search, extraction, and research MCP server built for AI agents.",
+      "websiteUrl": "https://tavily.com/",
+      "repository": { "url": "https://github.com/tavily-ai/tavily-mcp" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "tavily-mcp",
+          "version": "0.2.22",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Web & Search"
+    },
+    {
+      "slug": "semgrep",
+      "name": "ai.semgrep/mcp",
+      "title": "Semgrep",
+      "description": "Official Semgrep remote MCP server for security scanning, findings, and rule lookups.",
+      "websiteUrl": "https://semgrep.dev/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.semgrep.ai/mcp" }],
+      "category": "Security"
+    },
+    {
+      "slug": "amplitude",
+      "name": "com.amplitude/mcp",
+      "title": "Amplitude",
+      "description": "Official Amplitude remote MCP server for product analytics, charts, cohorts, and events.",
+      "websiteUrl": "https://amplitude.com/docs",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.amplitude.com/mcp" }],
+      "category": "Analytics"
+    },
+    {
+      "slug": "posthog",
+      "name": "com.posthog/mcp",
+      "title": "PostHog",
+      "description": "Official PostHog remote MCP server for analytics, feature flags, errors, and experiments.",
+      "websiteUrl": "https://posthog.com/docs/model-context-protocol",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.posthog.com/mcp" }],
+      "category": "Analytics"
+    },
+    {
+      "slug": "zapier",
+      "name": "com.zapier/mcp",
+      "title": "Zapier",
+      "description": "Official Zapier remote MCP server connecting agents to thousands of SaaS apps and actions.",
+      "websiteUrl": "https://zapier.com/mcp",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.zapier.com/api/v1/connect" }],
+      "category": "Automation"
+    },
+    {
+      "slug": "apify",
+      "name": "com.apify/mcp",
+      "title": "Apify",
+      "description": "Official Apify remote MCP server for running Actors and extracting web data at scale.",
+      "websiteUrl": "https://docs.apify.com/",
+      "remotes": [{ "type": "streamable-http", "url": "https://mcp.apify.com" }],
+      "category": "Automation"
+    },
+    {
+      "slug": "playwright",
+      "name": "com.microsoft/playwright-mcp",
+      "title": "Playwright",
+      "description": "Official Microsoft Playwright MCP server for browser automation using structured accessibility snapshots.",
+      "websiteUrl": "https://github.com/microsoft/playwright-mcp",
+      "repository": { "url": "https://github.com/microsoft/playwright-mcp" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@playwright/mcp",
+          "version": "0.0.88",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Browser & Automation"
+    },
+    {
+      "slug": "chrome-devtools",
+      "name": "com.google/chrome-devtools-mcp",
+      "title": "Chrome DevTools",
+      "description": "Official Chrome DevTools MCP server for debugging, performance traces, network inspection, and browser control.",
+      "websiteUrl": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "repository": { "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "chrome-devtools-mcp",
+          "version": "1.17.0",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Browser & Automation"
+    },
+    {
+      "slug": "mcp-filesystem",
+      "name": "io.github.modelcontextprotocol/server-filesystem",
+      "title": "Filesystem",
+      "description": "Official MCP reference server for scoped local file reading, searching, and editing.",
+      "websiteUrl": "https://github.com/modelcontextprotocol/servers",
+      "repository": { "url": "https://github.com/modelcontextprotocol/servers" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@modelcontextprotocol/server-filesystem",
+          "version": "2.5.0",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Reference"
+    },
+    {
+      "slug": "mcp-memory",
+      "name": "io.github.modelcontextprotocol/server-memory",
+      "title": "Memory",
+      "description": "Official MCP reference server providing a local knowledge graph memory store.",
+      "websiteUrl": "https://github.com/modelcontextprotocol/servers",
+      "repository": { "url": "https://github.com/modelcontextprotocol/servers" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@modelcontextprotocol/server-memory",
+          "version": "2.2.4",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Reference"
+    },
+    {
+      "slug": "mcp-sequential-thinking",
+      "name": "io.github.modelcontextprotocol/server-sequential-thinking",
+      "title": "Sequential Thinking",
+      "description": "Official MCP reference server for structured, dynamic multi-step problem solving.",
+      "websiteUrl": "https://github.com/modelcontextprotocol/servers",
+      "repository": { "url": "https://github.com/modelcontextprotocol/servers" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "@modelcontextprotocol/server-sequential-thinking",
+          "version": "2.2.2",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Reference"
+    },
+    {
+      "slug": "figma-developer-mcp",
+      "name": "io.github.GLips/Figma-Context-MCP",
+      "title": "Figma Context (Community)",
+      "description": "Popular community local MCP server for giving coding agents simplified Figma layout context.",
+      "websiteUrl": "https://github.com/GLips/Figma-Context-MCP",
+      "repository": { "url": "https://github.com/GLips/Figma-Context-MCP" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "figma-developer-mcp",
+          "version": "0.13.3",
+          "transport": { "type": "stdio" }
+        }
+      ],
+      "category": "Design"
+    },
+    {
+      "slug": "shadcn",
+      "name": "com.shadcn/mcp",
+      "title": "shadcn/ui",
+      "description": "Official shadcn/ui CLI MCP server for browsing, searching, and installing UI registry components.",
+      "websiteUrl": "https://ui.shadcn.com/docs/mcp",
+      "repository": { "url": "https://github.com/shadcn-ui/ui" },
+      "packages": [
+        {
+          "registryType": "npm",
+          "identifier": "shadcn",
+          "version": "4.24.1",
+          "transport": { "type": "stdio" },
+          "packageArguments": [{ "type": "positional", "value": "mcp" }]
+        }
+      ],
+      "category": "Developer Tools"
+    }
+  ]
+}

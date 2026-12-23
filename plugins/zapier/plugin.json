@@ -1,0 +1,9 @@
+{
+  "name": "zapier",
+  "description": "Official Zapier remote MCP server connecting agents to thousands of SaaS apps and actions.",
+  "homepage": "https://zapier.com/mcp",
+  "interface": {
+    "displayName": "Zapier"
+  },
+  "mcpServers": ".mcp.json"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "cloudflare-docs",
+  "description": "Official Cloudflare documentation search MCP server (Workers, Pages, R2, D1, Zero Trust).",
+  "homepage": "https://developers.cloudflare.com/",
+  "repository": "https://github.com/cloudflare/mcp-server-cloudflare",
+  "interface": {
+    "displayName": "Cloudflare Docs"
+  },
+  "mcpServers": ".mcp.json"
+}

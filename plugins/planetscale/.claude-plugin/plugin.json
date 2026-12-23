@@ -1,0 +1,6 @@
+{
+  "name": "planetscale",
+  "description": "Official PlanetScale remote MCP server for databases, branches, schemas, and insights.",
+  "homepage": "https://planetscale.com/docs/",
+  "mcpServers": "./.mcp.json"
+}
